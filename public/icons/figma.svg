@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Figma" clip-path="url(#clip0_0_12)">
+<g id="Vector" filter="url(#filter0_d_0_12)">
+<path d="M60 12C60 7.58 56.42 4 52 4H12C7.58 4 4 7.58 4 12V52C4 56.42 7.58 60 12 60H52C56.42 60 60 56.42 60 52V12Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<path id="Vector_2" d="M39.01 25.01C42.88 25.01 46.02 28.15 46.02 32.02C46.02 35.89 42.88 39.03 39.01 39.03C35.14 39.03 32 35.89 32 32.02C32 28.15 35.14 25.01 39.01 25.01Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0CC2FF"/>
+<path id="Vector_3" d="M46 18C46 14.13 42.87 11 39 11H24.98C21.11 11 17.98 14.13 17.98 18C17.98 21.87 21.11 25 24.98 25H39C42.87 25 46 21.87 46 18Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF7568"/>
+<path id="Vector_4" d="M31.99 25.01H24.98C23.12 25.01 21.34 25.75 20.03 27.06C18.72 28.37 17.98 30.15 17.98 32.01C17.98 33.87 18.72 35.65 20.03 36.96C21.34 38.27 23.12 39.01 24.98 39.01H31.99V25.01Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AF5BFF"/>
+<path id="Vector_5" d="M31.99 11H24.98C23.12 11 21.34 11.74 20.03 13.05C18.72 14.36 17.98 16.14 17.98 18C17.98 19.86 18.72 21.64 20.03 22.95C21.34 24.26 23.12 25 24.98 25H31.99V11Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF4611"/>
+<path id="Vector_6" d="M32 38.99H24.99C23.13 38.99 21.35 39.73 20.04 41.04C18.73 42.35 17.99 44.13 17.99 45.99C17.99 47.85 18.73 49.63 20.04 50.94C21.35 52.25 23.13 52.99 24.99 52.99C26.85 52.99 28.63 52.25 29.94 50.94C31.25 49.63 31.99 47.85 31.99 45.99V38.99H32Z" fill-rule="evenodd" clip-rule="evenodd" fill="#00E681"/>
+</g>
+<defs>
+<filter id="filter0_d_0_12" x="-11" y="-6" width="86" height="86" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="7.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.537255 0 0 0 0 0.537255 0 0 0 0 0.537255 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_12"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_12" result="shape"/>
+</filter>
+<clipPath id="clip0_0_12">
+<rect width="64" height="64" fill="white"/>
+</clipPath>
+</defs>
+</svg>
