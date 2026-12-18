@@ -21,6 +21,64 @@ export type Cover = {
   // Which side of the visual the text sits on (follows the Figma layout).
   textSide: "left" | "right";
   links?: Link[];
+  laptop?: Laptop; // laptop mockups open their lid as they scroll in
+};
+
+type Point = [number, number];
+
+type Layer = { src: string; x: number; y: number; width: number; height: number };
+
+// A laptop cover cut into layers (made from the Figma layers of the mockup).
+// Coordinates are pixels of the 2880×2160 cover image.
+export type Laptop = {
+  background: string; // the cover with the lid (and its shadow) taken out
+  shadow?: Layer; // the open lid's shadow on the wall
+  lid: Layer; // includes the screen design
+  base?: Layer; // in front of the lid
+  hinge: [Point, Point]; // the lid rotates about this line
+  screen: Point[]; // the screen's corners, blacked out while the laptop is "off"
+  deck?: Point[]; // where the closed lid lies (seen from above); drawn as the lid's back
+};
+
+const laptops: Partial<Record<string, Laptop>> = {
+  // Seen from below: the base hides the bottom of the lid.
+  "web-reservation": {
+    background: "/work/web-reservation/laptop-bg.webp",
+    shadow: { src: "/work/web-reservation/laptop-shadow.webp", x: 1242, y: 581, width: 1281, height: 1139 },
+    lid: { src: "/work/web-reservation/laptop-lid.webp", x: 943, y: 585, width: 1221, height: 974 },
+    base: { src: "/work/web-reservation/laptop-base.webp", x: 344, y: 1468, width: 1820, height: 204 },
+    hinge: [
+      [951, 1524],
+      [2149, 1546],
+    ],
+    screen: [
+      [964, 745],
+      [2140, 597],
+      [2149, 1546],
+      [951, 1524],
+    ],
+  },
+  // Seen from above: the closed lid covers the keyboard.
+  commando: {
+    background: "/work/commando/laptop-bg.webp",
+    lid: { src: "/work/commando/laptop-lid.webp", x: 1174, y: 248, width: 1527, height: 1223 },
+    hinge: [
+      [1190, 1112],
+      [2393, 1466],
+    ],
+    screen: [
+      [1493, 269],
+      [2685, 642],
+      [2398, 1447],
+      [1196, 1092],
+    ],
+    deck: [
+      [1190, 1112],
+      [2393, 1466],
+      [2618, 2002],
+      [1346, 1657],
+    ],
+  },
 };
 
 export type Slide =
@@ -46,7 +104,14 @@ export type Project = {
 
 const cover = (slug: string, n: number, textSide: Cover["textSide"], links?: Link[], height = 1080): Slide => ({
   type: "cover",
-  cover: { image: `/work/${slug}/cover-${n}.webp`, width: 2880, height: height * 2, textSide, links },
+  cover: {
+    image: `/work/${slug}/cover-${n}.webp`,
+    width: 2880,
+    height: height * 2,
+    textSide,
+    links,
+    laptop: n === 1 ? laptops[slug] : undefined,
+  },
 });
 
 const image = (slug: string, n: number, height: number, alt: string): Slide => ({
@@ -291,38 +356,73 @@ export function getProject(slug: string) {
 // Shown big on the home page, in this order.
 export const featuredSlugs = ["web-reservation", "commando", "package-tour"];
 
-export const currentJob = {
-  role: "UI/UX Designer",
-  company: "Citilink Indonesia",
-  period: "Nov 2022 – Present",
-  summary:
-    "I specialize in crafting user centered digital experiences that seamlessly blend functionality and visual appeal. By creating wireframes, interactive prototypes, and engaging visual designs, I transform complex user needs into intuitive and impactful solutions. I work closely with cross-functional teams to solve real-world user problems and ensure that every design aligns with both user expectations and business goals.",
-  responsibilities: [
-    "Crafted seamless, user-friendly interfaces that elevated the overall user experience and fostered engagement.",
-    "Transformed ideas into interactive wireframes, prototypes, and mockups that effectively communicated design concepts.",
-    "Collaborated with cross-functional teams to align on user needs, business objectives, and technical possibilities, ensuring smooth execution.",
-    "Led user research and usability testing, using insights to continuously refine designs and enhance the user journey.",
-    "Developed and maintained comprehensive design systems, ensuring consistency and cohesion across digital products.",
-    "Iterated and optimized design solutions based on real-time user feedback, driving continuous improvement and innovation.",
-  ],
+export type Job = {
+  company: string;
+  role: string;
+  period: string;
+  years: string; // big outline label in the experience section
+  current: boolean;
+  logo?: string; // no logo file yet → the section shows the company name on the tile instead
+  brand: string; // tints the light behind the role
+  summary: string;
+  highlights: string[];
+  tools: string[];
 };
 
-// Earlier roles; the current one is `currentJob` above.
-export const experience = [
+// Newest first. Copy from her CV (CV HEPPY SHARHANA ENG 2026).
+export const experience: Job[] = [
   {
-    role: "Data Analyst Intern",
-    company: "Garuda Indonesia",
-    period: "Jan 2021 – Jul 2021",
+    company: "Citilink Indonesia",
+    role: "UI/UX Designer",
+    period: "Nov 2022 – Present",
+    years: "2022",
+    current: true,
+    logo: "/logos/citilink.svg",
+    brand: "#52BB0B",
     summary:
-      "Contributed to optimizing Datalink services and improving billing accuracy through data analysis and system development: built a Datalink Billing Dashboard for Aircom services, forecast Datalink usage from historical data, and designed a Datalink Validation System in Laravel to automate billing validation.",
+      "I specialize in crafting user centered digital experiences that seamlessly blend functionality and visual appeal. By creating wireframes, interactive prototypes, and engaging visual designs, I transform complex user needs into intuitive and impactful solutions.",
+    highlights: [
+      "Crafted seamless, user-friendly interfaces that elevated the overall user experience and fostered engagement.",
+      "Transformed ideas into interactive wireframes, prototypes, and mockups that effectively communicated design concepts.",
+      "Collaborated with cross-functional teams to align on user needs, business objectives, and technical possibilities.",
+      "Led user research and usability testing, using insights to continuously refine designs and enhance the user journey.",
+      "Developed and maintained comprehensive design systems, ensuring consistency across digital products.",
+      "Iterated and optimized design solutions based on real-time user feedback.",
+    ],
+    tools: [],
+  },
+  {
+    company: "Garuda Indonesia",
+    role: "Data Analyst Intern",
+    period: "Jan 2021 – Jul 2021",
+    years: "2021",
+    current: false,
+    logo: "/logos/garuda-indonesia.svg",
+    brand: "#1B9AAA",
+    summary:
+      "Contributed to optimizing Datalink services and improving billing accuracy through data analysis and system development.",
+    highlights: [
+      "Developed a Datalink Billing Dashboard to streamline the billing calculation for Aircom services.",
+      "Analyzed historical data to project Datalink usage for the coming months, supporting forecasting and decisions.",
+      "Analyzed and optimized the performance and data flow of the Datalink System using Skywise.",
+      "Investigated the Datalink message exchange between service providers (SITA, ARINC) and its impact on billing accuracy.",
+      "Designed and built a Datalink Validation System in Laravel to automate billing data validation.",
+    ],
     tools: ["Skywise", "Laravel"],
   },
   {
-    role: "UI/UX Designer Intern",
     company: "DPR RI",
+    role: "UI/UX Designer Intern",
     period: "Oct 2020 – Dec 2020",
+    years: "2020",
+    current: false,
+    brand: "#C9A227",
     summary:
-      "Initiated and designed an Online Petition web system integrated into the official DPR RI website, letting citizens submit aspirations to be reviewed in parliamentary meetings. Applied the Waterfall methodology from requirement analysis to final delivery.",
+      "A 3 month internship where I initiated and designed an Online Petition web system integrated into the official DPR RI website, letting citizens submit aspirations to be reviewed in parliamentary meetings.",
+    highlights: [
+      "Applied the Waterfall methodology from requirement analysis to final delivery.",
+      "Created wireframes, high-fidelity mockups and interactive prototypes in Figma and InVision.",
+    ],
     tools: ["Figma", "InVision", "Ms. Visio"],
   },
 ];
