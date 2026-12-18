@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Arimo, Inter, Jost, Plus_Jakarta_Sans, Poppins } from "next/font/google";
-import Footer from "./components/footer";
 import { MotionProvider } from "./components/motion";
 import SmoothScroll from "./components/smooth-scroll";
 import "./globals.css";
@@ -34,10 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} ${inter.variable} ${poppins.variable} ${arimo.variable} ${jost.variable} antialiased`}
     >
       <body className="flex min-h-svh flex-col font-sans">
-        <MotionProvider>
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </MotionProvider>
+        {/* Each page brings its own <main> (only the home page has the footer). */}
+        <MotionProvider>{children}</MotionProvider>
         <SmoothScroll />
       </body>
     </html>

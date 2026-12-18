@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectCover from "./components/cover";
 import Experience from "./components/experience";
+import Footer from "./components/footer";
 import Hero from "./components/hero";
 import IndexGallery, { type GalleryItem } from "./components/index-gallery";
 import { Parallax, Reveal, RevealLines, ScrollExpand, ScrubWords, TiltCard } from "./components/motion";
@@ -47,12 +48,15 @@ const about = [
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Introduction />
-      <FeaturedProjects />
-      <Experience jobs={experience} />
-      <Speaking />
-      <IndexContent />
+      <main>
+        <Hero />
+        <Introduction />
+        <FeaturedProjects />
+        <Experience jobs={experience} />
+        <Speaking />
+        <IndexContent />
+      </main>
+      <Footer />
     </>
   );
 }

@@ -25,31 +25,49 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article>
-      <nav className="absolute inset-x-0 top-0 z-20 flex justify-between px-6 pt-6 text-sm md:px-11 md:text-base">
-        <Link href="/#work" className="hover:underline">
-          ← Index Content
-        </Link>
-        <span>
-          {project.number} / {String(projects.length).padStart(2, "0")}
-        </span>
-      </nav>
-
-      {project.slides.map((slide, i) => (
-        <SlideView key={i} slide={slide} project={project} isFirst={i === 0} />
-      ))}
-
-      <div className="mx-auto flex max-w-[1440px] justify-end px-6 py-16 md:px-[83px]">
-        <Reveal>
-          <Link href={`/work/${next.slug}`} className="group text-right">
-          <span className="text-sm">Next project</span>
-          <span className="block text-3xl font-extrabold group-hover:underline md:text-[56px] md:leading-tight">
-            {next.title} →
-          </span>
+    <main>
+      <article>
+        <nav className="absolute inset-x-0 top-0 z-20 flex justify-between px-6 pt-6 text-sm md:px-11 md:text-base">
+          <Link href="/#work" className="hover:underline">
+            ← Index Content
           </Link>
-        </Reveal>
-      </div>
-    </article>
+          <span>
+            {project.number} / {String(projects.length).padStart(2, "0")}
+          </span>
+        </nav>
+
+        {project.slides.map((slide, i) => (
+          <SlideView key={i} slide={slide} project={project} isFirst={i === 0} />
+        ))}
+
+        {/* The end of a case study: no footer, just where to go next. Fades in without sliding: at the
+            very bottom of the page a slide-up would start below the in-view line and never reveal. */}
+        <nav
+          aria-label="More case studies"
+          className="mx-auto flex max-w-[1440px] flex-col-reverse gap-10 border-t border-white/10 px-6 pt-14 pb-20 md:flex-row md:items-end md:justify-between md:px-[83px] md:pb-36"
+        >
+          <Reveal variant="fade">
+            <Link
+              href="/"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/40 px-7 transition-colors hover:bg-white/10"
+            >
+              <span aria-hidden="true">←</span> Back to home
+            </Link>
+          </Reveal>
+          <Reveal variant="fade" delay={0.1}>
+            <Link href={`/work/${next.slug}`} className="group block md:text-right">
+              <span className="text-sm text-white/60">Next project</span>
+              <span className="mt-1 block text-3xl font-extrabold md:text-[56px] md:leading-tight">
+                {next.title}{" "}
+                <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-2">
+                  →
+                </span>
+              </span>
+            </Link>
+          </Reveal>
+        </nav>
+      </article>
+    </main>
   );
 }
 

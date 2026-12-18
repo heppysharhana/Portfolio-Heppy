@@ -144,6 +144,21 @@ export function ScrollExpand({ children, className }: { children: ReactNode; cla
   );
 }
 
+// A headline that grows and tightens into place as it rises into view.
+export function Settle({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.4"] });
+  // Grows from its bottom-left corner, so it never runs into what comes after it.
+  const scale = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
+  const letterSpacing = useTransform(scrollYProgress, [0, 1], ["0.06em", "-0.01em"]);
+  return (
+    <m.div ref={ref} style={reduce ? undefined : { scale, letterSpacing }} className={`origin-bottom-left ${className ?? ""}`}>
+      {children}
+    </m.div>
+  );
+}
+
 // A paragraph whose words brighten in reading order as it scrolls through the screen.
 export function ScrubWords({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
