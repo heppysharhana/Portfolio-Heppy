@@ -59,7 +59,7 @@ export default function Hero() {
               style={reduce ? undefined : { opacity: yearOpacity }}
               className="inline-block overflow-x-visible overflow-y-clip"
             >
-              <span className="intro-rise text-[clamp(1.5rem,3.33vw,3rem)] font-normal">2026</span>
+              {/* <span className="intro-rise text-[clamp(1.5rem,3.33vw,3rem)] font-normal">2026</span> */}
             </m.span>
             {/* Letters rise in on load (CSS, before hydration), then spread apart on scroll. */}
             <span aria-hidden="true" className="inline-block overflow-x-visible overflow-y-clip text-[clamp(3rem,7.5vw,6.75rem)]">
