@@ -3,6 +3,7 @@ import Link from "next/link";
 import ProjectCover from "./components/cover";
 import Experience from "./components/experience";
 import Hero from "./components/hero";
+import IndexGallery, { type GalleryItem } from "./components/index-gallery";
 import { Parallax, Reveal, RevealLines, ScrollExpand, ScrubWords, TiltCard } from "./components/motion";
 import { ButtonLink, Pill } from "./components/pill";
 import { experience, featuredSlugs, getProject, profile, projects, speaking } from "./content";
@@ -270,56 +271,20 @@ function Speaking() {
   );
 }
 
+// Every case study, in the design's order, as a pinned sideways gallery.
 function IndexContent() {
-  return (
-    <section id="work" className="bg-ink">
-      <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-[83px] md:pt-[26px] md:pb-[120px]">
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <RevealLines lines={["Index Content"]} className="text-4xl font-extrabold md:text-[56px] md:leading-[82px]" />
-          <Reveal variant="fade">
-            <span className="inline-flex h-12 items-center rounded-full border-[1.5px] border-white px-[50px] text-xl md:h-[65px] md:text-[28px]">
-              {profile.role}
-            </span>
-          </Reveal>
-        </div>
-
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-[94px] lg:grid-cols-3 lg:gap-x-[61px] lg:gap-y-[29px]">
-          {projects.map((p, i) => {
-            const [kind, years] = p.period.split(" | ");
-            return (
-              // Cards cascade in along each row of three, then tilt toward the cursor.
-              <Reveal as="li" key={p.slug} delay={(i % 3) * 0.1}>
-                <TiltCard max={6}>
-                  <Link
-                    href={`/work/${p.slug}`}
-                    className="group relative flex h-[199px] overflow-hidden bg-panel transition-colors hover:bg-pill"
-                  >
-                    <div className={`relative h-full shrink-0 overflow-hidden ${p.thumbNarrow ? "w-[94px]" : "w-1/2"}`}>
-                      <Image
-                        src={p.thumb}
-                        alt=""
-                        fill
-                        sizes={p.thumbNarrow ? "94px" : "(min-width: 1024px) 190px, 50vw"}
-                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
-                      />
-                    </div>
-                    <div className="flex min-w-0 flex-1 flex-col px-4 py-[33px]">
-                      <span className="absolute top-0 right-[10px] text-xs">{p.number}</span>
-                      <h3 className="text-2xl leading-[1.15] font-extrabold transition-transform duration-500 group-hover:translate-x-1">
-                        {p.cardTitle}
-                      </h3>
-                      <p className="mt-2 text-xs leading-[1.35]">{p.cardSubtitle}</p>
-                      <p className="mt-auto text-xs">
-                        {kind} | <b>{years}</b>
-                      </p>
-                    </div>
-                  </Link>
-                </TiltCard>
-              </Reveal>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
+  const items: GalleryItem[] = projects.map((p) => {
+    const [kind, years] = p.period.split(" | ");
+    const cover = p.slides.find((s) => s.type === "cover");
+    return {
+      slug: p.slug,
+      number: p.number,
+      title: p.cardTitle,
+      subtitle: p.cardSubtitle,
+      kind,
+      years,
+      image: cover?.type === "cover" ? cover.cover.image : p.thumb,
+    };
+  });
+  return <IndexGallery items={items} role={profile.role} />;
 }
